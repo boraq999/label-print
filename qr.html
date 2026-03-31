@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Studio Pro — Sticker Printing Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Particle Effects -->
+    <div class="bg-particles" id="particles"></div>
+    
+    <!-- Volumetric Lighting Overlay -->
+    <div class="volumetric-light"></div>
+    <div class="ambient-glow"></div>
+    
+    <!-- Desktop Setup Container -->
+    <div class="desktop-setup">
+        <!-- Secondary Monitors (Background) -->
+        <div class="monitor-left">
+            <div class="monitor-screen">
+                <div class="code-window">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="filename">print.ts</span>
+                    </div>
+                    <pre class="code-content">
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">printLabels</span> = (<span class="param">data</span>) => {
+  <span class="keyword">const</span> labels = <span class="function">generate</span>(data);
+  <span class="keyword">return</span> labels;
+};</pre>
+                </div>
+            </div>
+        </div>
+        <div class="monitor-right">
+            <div class="monitor-screen">
+                <div class="code-window">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="filename">config.py</span>
+                    </div>
+                    <pre class="code-content">
+<span class="keyword">def</span> <span class="function">configure</span>(printer):
+    <span class="param">setup</span> = load(printer)
+    <span class="keyword">return</span> <span class="function">init</span>(setup)</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Ultra-Wide Monitor -->
+        <div class="main-monitor">
+            <div class="monitor-bezel">
+                <div class="monitor-brand">Sticker Studio <i class="fas fa-bolt"></i> Pro</div>
+                <div class="screen-content">
+                    <!-- Glassmorphic UI Container -->
+                    <div class="devsync-app">
+                        <!-- Top Bar -->
+                        <header class="top-bar">
+                            <div class="logo-section">
+                                <div class="logo-icon">
+                                    <i class="fas fa-print"></i>
+                                </div>
+                                <span class="logo-text">Sticker Studio</span>
+                            </div>
+                            <div class="search-container">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="ابحث عن قالب أو نص...">
+                                <span class="shortcut">⌘K</span>
+                            </div>
+                            <div class="top-actions">
+                                <button class="action-btn" id="notif-btn"><i class="fas fa-bell"></i></button>
+                                <button class="action-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+                                <div class="user-avatar">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=You" alt="You">
+                                    <span class="status online"></span>
+                                </div>
+                            </div>
+                        </header>
+
+                        <!-- Main Content Area -->
+                        <div class="content-wrapper">
+                            <!-- Left Sidebar: Templates & Configuration -->
+                            <aside class="chats-sidebar">
+                                <div class="sidebar-header">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span>القوالب والتقسيم</span>
+                                    <button class="new-btn"><i class="fas fa-plus"></i></button>
+                                </div>
+                                
+                                <div class="panel-section">
+                                    <div class="section-title">تقسيم الصفحة</div>
+                                    <div class="config-grid">
+                                        <div class="config-item">
+                                            <label>الأعمدة</label>
+                                            <div class="number-input">
+                                                <button class="num-btn" onclick="adjustGrid('cols', -1)">-</button>
+                                                <input type="number" id="grid-cols" value="4" min="1" max="10">
+                                                <button class="num-btn" onclick="adjustGrid('cols', 1)">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="config-item">
+                                            <label>الصفوف</label>
+                                            <div class="number-input">
+                                                <button class="num-btn" onclick="adjustGrid('rows', -1)">-</button>
+                                                <input type="number" id="grid-rows" value="17" min="1" max="30">
+                                                <button class="num-btn" onclick="adjustGrid('rows', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="label-count">
+                                        <i class="fas fa-calculator"></i>
+                                        <span id="label-count">68</span> ملصق
+                                    </div>
+                                </div>
+
+                                <div class="panel-section">
+                                    <div class="section-title">أبعاد الملصق (مم)</div>
+                                    <div class="config-grid">
+                                        <div class="config-item">
+                                            <label>العرض</label>
+                                            <input type="number" id="label-width" value="48.5" min="10" max="200" step="0.1" class="dimension-input">
+                                        </div>
+                                        <div class="config-item">
+                                            <label>الارتفاع</label>
+                                            <input type="number" id="label-height" value="16.9" min="5" max="280" step="0.1" class="dimension-input">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel-section">
+                                    <div class="section-title">الهوامش (مم)</div>
+                                    <div class="config-grid small">
+                                        <div class="config-item">
+                                            <label>علوي</label>
+                                            <input type="number" id="margin-top" value="4.85" min="0" max="50" step="0.1" class="dimension-input">
+                                        </div>
+                                        <div class="config-item">
+                                            <label>سفلي</label>
+                                            <input type="number" id="margin-bottom" value="4.85" min="0" max="50" step="0.1" class="dimension-input">
+                                        </div>
+                                        <div class="config-item">
+                                            <label>يمين</label>
+                                            <input type="number" id="margin-right" value="8" min="0" max="50" step="0.1" class="dimension-input">
+                                        </div>
+                                        <div class="config-item">
+                                            <label>يسار</label>
+                                            <input type="number" id="margin-left" value="8" min="0" max="50" step="0.1" class="dimension-input">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="divider"></div>
+
+                                <div class="channel-list">
+                                    <div class="section-title">القوالب الجاهزة</div>
+                                    <div class="channel-item active" onclick="loadTemplate('custom')">
+                                        <i class="fas fa-pen"></i>
+                                        <span>تصميم مخصص</span>
+                                    </div>
+                                    <div class="channel-item" onclick="loadTemplate('4x17')">
+                                        <i class="fas fa-th"></i>
+                                        <span>4 × 17 (68 ملصق)</span>
+                                    </div>
+                                    <div class="channel-item" onclick="loadTemplate('2x5')">
+                                        <i class="fas fa-th-large"></i>
+                                        <span>2 × 5 (10 ملصقات)</span>
+                                    </div>
+                                    <div class="channel-item" onclick="loadTemplate('3x10')">
+                                        <i class="fas fa-th"></i>
+                                        <span>3 × 10 (30 ملصق)</span>
+                                    </div>
+                                    <div class="channel-item" onclick="loadTemplate('6x8')">
+                                        <i class="fas fa-th"></i>
+                                        <span>6 × 8 (48 ملصق)</span>
+                                    </div>
+                                    <div class="channel-item" onclick="loadTemplate('barcode')">
+                                        <i class="fas fa-barcode"></i>
+                                        <span>ملصقات الباركود</span>
+                                    </div>
+                                    <div class="channel-item" onclick="loadTemplate('names')">
+                                        <i class="fas fa-address-card"></i>
+                                        <span>بطاقات الأسماء</span>
+                                    </div>
+                                </div>
+                            </aside>
+
+                            <!-- Central Preview Window -->
+                            <main class="chat-window">
+                                <div class="chat-header">
+                                    <div class="channel-info">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="channel-name">معاينة A4 الواقعية</span>
+                                        <span class="separator">|</span>
+                                        <span class="topic" id="preview-dimensions">210 مم × 297 مم</span>
+                                    </div>
+                                    <div class="chat-actions">
+                                        <button class="icon-btn" onclick="toggleGridLines()" title="إظهار/إخفاء الخطوط">
+                                            <i class="fas fa-border-all"></i>
+                                        </button>
+                                        <button class="icon-btn" onclick="zoomIn()" title="تكبير">
+                                            <i class="fas fa-search-plus"></i>
+                                        </button>
+                                        <button class="icon-btn" onclick="zoomOut()" title="تصغير">
+                                            <i class="fas fa-search-minus"></i>
+                                        </button>
+                                        <button class="icon-btn" onclick="resetZoom()" title="إعادة التعيين">
+                                            <i class="fas fa-compress-arrows-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="preview-section" id="preview-section">
+                                    <div class="a4-wrapper" id="a4-wrapper">
+                                        <div class="a4-paper" id="a4-paper">
+                                            <div class="labels-grid" id="labels-grid"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </main>
+
+                            <!-- Right Sidebar: Controls -->
+                            <aside class="info-sidebar controls-panel">
+                                <div class="info-header">
+                                    <i class="fas fa-sliders-h"></i>
+                                    <span>التحكم والتنسيق</span>
+                                </div>
+                                
+                                <div class="control-section">
+                                    <div class="control-card">
+                                        <label>النص على الملصقات</label>
+                                        <textarea id="text-input" placeholder="اكتب النص هنا..." rows="4"></textarea>
+                                        <div class="textarea-actions">
+                                            <button onclick="applyTextToAll()" class="small-btn btn-primary">
+                                                <i class="fas fa-magic"></i> تطبيق على الكل
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="control-grid">
+                                        <div class="control-item">
+                                            <label>حجم الخط</label>
+                                            <div class="slider-container">
+                                                <input type="range" id="font-size" min="6" max="72" value="12" step="1">
+                                                <span id="font-size-value" class="value-badge">12 pt</span>
+                                            </div>
+                                        </div>
+                                        <div class="control-item">
+                                            <label>نوع الخط</label>
+                                            <select id="font-family">
+                                                <option value="'Tajawal', sans-serif" selected>تاجوال (عربي)</option>
+                                                <option value="Arial, sans-serif">Arial</option>
+                                                <option value="'Noto Sans Arabic', sans-serif">Noto Sans</option>
+                                                <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                                                <option value="Tahoma, sans-serif">Tahoma</option>
+                                            </select>
+                                        </div>
+                                        <div class="control-item">
+                                            <label>لون النص</label>
+                                            <div class="color-picker-wrapper">
+                                                <input type="color" id="text-color" value="#1a1a1a">
+                                                <input type="text" id="text-color-hex" value="#1a1a1a" class="hex-input">
+                                            </div>
+                                        </div>
+                                        <div class="control-item">
+                                            <label>محاذاة النص</label>
+                                            <div class="alignment-buttons">
+                                                <button class="align-btn active" data-align="center">
+                                                    <i class="fas fa-align-center"></i>
+                                                </button>
+                                                <button class="align-btn" data-align="right">
+                                                    <i class="fas fa-align-right"></i>
+                                                </button>
+                                                <button class="align-btn" data-align="left">
+                                                    <i class="fas fa-align-left"></i>
+                                                </button>
+                                                <button class="align-btn" data-align="justify">
+                                                    <i class="fas fa-align-justify"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="control-item">
+                                            <label>سمك الخط</label>
+                                            <div class="weight-buttons">
+                                                <button class="weight-btn active" data-weight="400">عادي</button>
+                                                <button class="weight-btn" data-weight="500">متوسط</button>
+                                                <button class="weight-btn" data-weight="700">عريض</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="action-buttons">
+                                    <button onclick="printLabels()" class="btn btn-success glow-btn">
+                                        <i class="fas fa-print"></i> طباعة الآن
+                                    </button>
+                                    <button onclick="exportPDF()" class="btn btn-primary glow-btn">
+                                        <i class="fas fa-file-pdf"></i> تصدير PDF
+                                    </button>
+                                    <button onclick="clearAll()" class="btn btn-danger glow-btn">
+                                        <i class="fas fa-trash-alt"></i> مسح الكل
+                                    </button>
+                                </div>
+
+                                <div class="print-status" id="print-status">
+                                    <div class="status-line"></div>
+                                    <span class="status-text">جاهز للطباعة</span>
+                                </div>
+                            </aside>
+                        </div>
+
+                        <!-- Bottom Floating Toolbar -->
+                        <div class="floating-cards-container">
+                            <div class="glow-card" onclick="importFromExcel()">
+                                <div class="card-icon">
+                                    <i class="fas fa-file-excel"></i>
+                                </div>
+                                <div class="card-content">
+                                    <span class="card-title">استيراد Excel</span>
+                                    <span class="card-desc">استيراد بيانات من ملف</span>
+                                </div>
+                            </div>
+                            <div class="glow-card" onclick="showBarcodeOptions()">
+                                <div class="card-icon design">
+                                    <i class="fas fa-barcode"></i>
+                                </div>
+                                <div class="card-content">
+                                    <span class="card-title">توليد باركود</span>
+                                    <span class="card-desc">QR وباركود تلقائي</span>
+                                </div>
+                            </div>
+                            <div class="glow-card" onclick="saveTemplate()">
+                                <div class="card-icon upload">
+                                    <i class="fas fa-save"></i>
+                                </div>
+                                <div class="card-content">
+                                    <span class="card-title">حفظ القالب</span>
+                                    <span class="card-desc">حفظ الإعدادات الحالية</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="monitor-stand"></div>
+        </div>
+
+        <!-- Desk Items -->
+        <div class="desk-setup">
+            <div class="keyboard">
+                <div class="keyboard-keys">
+                    <div class="key-row"><span class="key esc">Esc</span><div class="key-f">F1</div><div class="key-f">F2</div><div class="key-f active">F3</div><div class="key-f">F4</div><div class="key-f">F5</div><div class="key-f">F6</div><div class="key-f">F7</div><div class="key-f">F8</div><div class="key-f">F9</div><div class="key-f">F10</div><div class="key-f">F11</div><div class="key-f">F12</div></div>
+                    <div class="key-row"><span class="key">`</span><span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span><span class="key">5</span><span class="key">6</span><span class="key">7</span><span class="key">8</span><span class="key">9</span><span class="key">0</span><span class="key">-</span><span class="key">=</span><span class="key">⌫</span></div>
+                    <div class="key-row"><span class="key tab">Tab</span><span class="key active">ض</span><span class="key active">ص</span><span class="key">ث</span><span class="key">ق</span><span class="key">ف</span><span class="key">غ</span><span class="key">ع</span><span class="key">ه</span><span class="key">خ</span><span class="key">ح</span><span class="key">ج</span><span class="key">د</span><span class="key">\</span></div>
+                    <div class="key-row"><span class="key caps">Caps</span><span class="key">ش</span><span class="key">س</span><span class="key active">ي</span><span class="key active">ب</span><span class="key">ل</span><span class="key">ا</span><span class="key">ت</span><span class="key">ن</span><span class="key">م</span><span class="key">ك</span><span class="key">ط</span><span class="key enter">Enter</span></div>
+                    <div class="key-row"><span class="key shift">Shift</span><span class="key">ئ</span><span class="key">ء</span><span class="key">ؤ</span><span class="key">ر</span><span class="key">لا</span><span class="key">ى</span><span class="key">ة</span><span class="key">و</span><span class="key">ز</span><span class="key">ظ</span><span class="key shift">Shift</span></div>
+                    <div class="key-row"><span class="key ctrl">Ctrl</span><span class="key">Win</span><span class="key">Alt</span><span class="key space active"></span><span class="key">Alt</span><span class="key">Fn</span><span class="key ctrl">Ctrl</span></div>
+                </div>
+            </div>
+            <div class="mouse">
+                <div class="mouse-glow"></div>
+            </div>
+            <div class="plant">
+                <div class="pot">
+                    <div class="plant-leaf leaf-1"></div>
+                    <div class="plant-leaf leaf-2"></div>
+                    <div class="plant-leaf leaf-3"></div>
+                    <div class="plant-leaf leaf-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Holographic Elements -->
+    <div class="hologram hud-top-right">
+        <div class="hud-line"></div>
+        <div class="hud-content">
+            <span class="hud-label">PRINTER STATUS</span>
+            <span class="hud-value">ONLINE</span>
+        </div>
+    </div>
+    <div class="hologram hud-bottom-left">
+        <div class="hud-circle">
+            <div class="hud-ring"></div>
+            <div class="hud-inner"></div>
+        </div>
+    </div>
+
+    <!-- Print Loading Overlay -->
+    <div id="print-overlay" class="overlay">
+        <div class="loading-card">
+            <i class="fas fa-print fa-3x"></i>
+            <h3>جاري الإرسال إلى الطابعة...</h3>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span class="print-count" id="print-count">0 / 68 ملصق</span>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="import-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-excel"></i> استيراد من Excel</h3>
+                <button class="close-btn" onclick="closeModal('import-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>حدد ملف Excel أو CSV يحتوي على بيانات الملصقات</p>
+                <div class="file-input-wrapper">
+                    <input type="file" id="excel-file" accept=".xlsx,.xls,.csv" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('excel-file').click()">
+                        <i class="fas fa-upload"></i> اختيار الملف
+                    </button>
+                    <span class="file-name" id="file-name">لم يتم اختيار ملف</span>
+                </div>
+                <div class="preview-table-wrapper" id="preview-table-wrapper">
+                    <table class="preview-table" id="preview-table"></table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="importData()">
+                    <i class="fas fa-check"></i> استيراد
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal('import-modal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barcode Modal -->
+    <div id="barcode-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-barcode"></i> توليد باركود</h3>
+                <button class="close-btn" onclick="closeModal('barcode-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="barcode-options">
+                    <div class="option-group">
+                        <label>نوع الباركود</label>
+                        <select id="barcode-type">
+                            <option value="code128">Code 128</option>
+                            <option value="qrcode">QR Code</option>
+                            <option value="ean13">EAN-13</option>
+                            <option value="upc">UPC-A</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>البيانات</label>
+                        <input type="text" id="barcode-data" placeholder="أدخل النص أو الرقم">
+                    </div>
+                    <div class="option-row">
+                        <div class="option-group half">
+                            <label>العرض (مم)</label>
+                            <input type="number" id="barcode-width" value="40" min="20" max="100">
+                        </div>
+                        <div class="option-group half">
+                            <label>الارتفاع (مم)</label>
+                            <input type="number" id="barcode-height" value="30" min="10" max="80">
+                        </div>
+                    </div>
+                    <div class="barcode-preview" id="barcode-preview"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="generateBarcode()">
+                    <i class="fas fa-plus"></i> إضافة إلى الملصقات
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal('barcode-modal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
